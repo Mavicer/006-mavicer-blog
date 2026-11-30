@@ -18,7 +18,7 @@ sort_order: 91
 
 ## 核显模式下，亮度滑块能动，屏幕始终最亮
 
-因为对Ubuntu系统尚不熟悉，也未曾学习过相关理论知识，我使用了终端Codex辅助我进行了全流程的故障排查。首先检查Ubuntu系统的内核版本、显卡驱动的安装情况以及当前负责内屏输出的显卡。经检查，内屏由Intel核显负责输出，使用的是Linux内核中的<code class="git-inline"><span class="git-cmd">i915</span></code>驱动。为了排除Ubuntu桌面环境本身的问题，Codex尝试绕过系统的亮度滑块，直接向Linux提供的背光控制接口写入亮度数值。该接口位于：<code class="git-inline"><span class="git-arg">/sys/class/backlight/intel_backlight/</span></code>
+因为对Ubuntu系统尚不熟悉，也未曾学习过相关理论知识，我使用了终端Codex辅助我进行了全流程的故障排查。首先检查Ubuntu系统的内核版本、显卡驱动的安装情况以及当前负责内屏输出的显卡。经检查，内屏由Intel核显负责输出，使用的是Linux内核中的<code class="git-inline"><span class="git-cmd">i915</span></code>驱动。为了排除Ubuntu桌面环境本身的问题，Codex尝试绕过系统的亮度滑块，直接向Linux提供的背光控制接口写入亮度数值。<span style="white-space: nowrap">该接口位于：</span><br><code class="git-inline"><span class="git-arg">/sys/class/backlight/intel_backlight/</span></code>
 
 其中的三个变量<code class="git-inline"><span class="git-cmd">brightness</span></code>（当前设置的亮度值）<code class="git-inline"><span class="git-verb">actual_brightness</span></code>（驱动回读的实际亮度值）<code class="git-inline"><span class="git-verb">max_brightness</span></code>（该接口所允许设置的最大亮度值）可以帮助观察亮度调节命令是否真的传达给了系统处理。
 
