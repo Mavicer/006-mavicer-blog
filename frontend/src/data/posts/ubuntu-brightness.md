@@ -61,7 +61,7 @@ sudo update-grub
 | 切换至Ubuntu核显模式 | 最高亮度恢复正常 |
 | 切换至Windows独显直连模式 | 最高亮度也正常 |
 
-除此之外，Codex还检查了Xorg中的<code class="git-inline"><span class="git-cmd">Brightness</span></code>及<code class="git-inline"><span class="git-cmd">Gamma</span></code>参数，均为正常值。在查阅相关资料的过程中，Codex在NVIDIA开放内核模块的GitHub仓库中找到了一个与笔者情况较为相似的问题<https://github.com/NVIDIA/open-gpu-kernel-modules/issues/1051>
+我开始在知乎上搜索类似现象，在查阅相关资料的过程中，Codex在NVIDIA开放内核模块的GitHub仓库中找到了一个与笔者情况较为相似的问题<https://github.com/NVIDIA/open-gpu-kernel-modules/issues/1051>
 
 该问题同样涉及联想笔记本的OLED屏幕在Linux下出现的调光异常，并提供了一个名为<code class="git-inline"><span class="git-cmd">nv-bright</span></code>的工具，可以通过NVIDIA驱动提供的接口访问DP AUX通道，进而读取和修改屏幕的DPCD寄存器。
 
