@@ -63,7 +63,7 @@ export function Navbar({ onSearch }: { onSearch: () => void }) {
 
   return (
     <>
-      <NexusAnnouncement autoShow={isHome} openRequest={nexusRequest} />
+      <NexusAnnouncement openRequest={nexusRequest} />
       <div
         className={`navbar-container ${shrink ? "navbar-shrink" : ""}`}
       >
