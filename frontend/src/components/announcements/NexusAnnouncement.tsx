@@ -3,15 +3,13 @@ import { createPortal } from "react-dom";
 import "@/styles/nexus-announcement.css";
 
 const PREVIEW_URL = "/media/nexus-home-preview.webp";
-const SEEN_KEY = "MAVICER_NEXUS_ANNOUNCEMENT_V1";
 import {
   NEXUS_ANNOUNCEMENT_ENABLED as enabled,
   NEXUS_URL as nexusUrl,
 } from "@/config/nexus";
 
-export function NexusAnnouncement({ autoShow = false, openRequest = 0 }: { autoShow?: boolean; openRequest?: number }) {
+export function NexusAnnouncement({ openRequest }: { openRequest: number }) {
   const [open, setOpen] = useState(false);
-  const evaluated = useRef(false);
   const dialog = useRef<HTMLDialogElement>(null);
   const close = useCallback(() => setOpen(false), []);
 
@@ -25,28 +23,7 @@ export function NexusAnnouncement({ autoShow = false, openRequest = 0 }: { autoS
   }, []);
 
   useEffect(() => {
-    if (!enabled || !autoShow) return;
-    const reveal = () => {
-      if (evaluated.current || document.visibilityState !== "visible") return;
-      evaluated.current = true;
-      // If persistence is unavailable, skip automatic display instead of repeating it.
-      try {
-        if (localStorage.getItem(SEEN_KEY)) return;
-        localStorage.setItem(SEEN_KEY, "seen");
-      } catch {
-        return;
-      }
-      setOpen(true);
-    };
-    reveal();
-    document.addEventListener("visibilitychange", reveal);
-    return () => document.removeEventListener("visibilitychange", reveal);
-  }, [autoShow]);
-
-  useEffect(() => {
     if (openRequest <= 0) return;
-    evaluated.current = true;
-    try { localStorage.setItem(SEEN_KEY, "seen"); } catch { /* Manual opening works without storage. */ }
     setOpen(true);
   }, [openRequest]);
 
