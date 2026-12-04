@@ -31,7 +31,7 @@ export function seoFor(pathname: string, posts: SeoPost[], hostname = "mavicer.c
   const isPublic = publicPaths(posts).includes(path);
   const index = isPublic && hostname === "mavicer.cc";
   let [name, description] = pages[path] || ["页面不存在", "页面不存在或已被移动。"];
-  if (post) { name = post.title; description = post.excerpt; }
+  if (post) { name = post.title; description = post.excerpt || post.title; }
   for (const [prefix, label] of [["categories", "分类"], ["tags", "标签"]]) {
     if (isPublic && path.startsWith(`/${prefix}/`)) {
       const term = decodeURIComponent(path.slice(prefix.length + 2));

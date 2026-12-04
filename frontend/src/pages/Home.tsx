@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
 import { HomeBanner } from "@/sections/HomeBanner";
 import { Sidebar } from "@/sections/Sidebar";
@@ -8,6 +8,10 @@ import { usePosts } from "@/hooks/usePosts";
 
 export default function Home() {
   const { posts, loading } = usePosts();
+  const [params] = useSearchParams();
+  const pageCount = Math.max(1, Math.ceil(posts.length / 10));
+  const requestedPage = Number(params.get("page"));
+  const page = Number.isInteger(requestedPage) ? Math.max(1, Math.min(requestedPage, pageCount)) : 1;
   const { user } = useAuth();
 
   return (
@@ -29,7 +33,7 @@ export default function Home() {
                 <p className="text-center py-10 text-third-text">暂无文章</p>
               ) : (
                 <ul className="home-article-list list-none p-0 m-0">
-                  {posts.map((post) => (
+                  {posts.slice((page - 1) * 10, page * 10).map((post) => (
                     <ArticleCard key={post.slug} post={post} />
                   ))}
                 </ul>
@@ -37,7 +41,11 @@ export default function Home() {
 
               <div className="home-paginator px-7 py-5">
                 <div className="paginator">
-                  <span className="page-number current">1</span>
+                  {Array.from({ length: pageCount }, (_, index) => index + 1).map(number =>
+                    number === page
+                      ? <span key={number} className="page-number current" aria-current="page">{number}</span>
+                      : <Link key={number} className="page-number" to={number === 1 ? "/" : `/?page=${number}`}>{number}</Link>
+                  )}
                 </div>
               </div>
             </div>
