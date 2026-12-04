@@ -101,3 +101,5 @@
 .markdown-body .brightness-night, .dark .markdown-body .brightness-day { display: none; }
 .dark .markdown-body .brightness-night { display: block; }
 [data-post="ubuntu-brightness"] .git-inline { overflow-wrap: anywhere; }
+
+.code-added { display: inline-block; min-width: 100%; background-color: rgba(57, 170, 85, 0.23); }

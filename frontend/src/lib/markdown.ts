@@ -13,7 +13,8 @@ const renderer = new marked.Renderer();
 
 // Highlight snippets before choosing the compact or framed layout.
 renderer.code = ({ text, lang }: { text: string; lang?: string }) => {
-  const language = (lang || "").trim();
+  const additions = /^c added=([0-9,]+)$/.exec(lang || "");
+  const language = additions ? "c" : (lang || "").trim();
   let highlighted = text;
   try {
     highlighted =
@@ -25,6 +26,12 @@ renderer.code = ({ text, lang }: { text: string; lang?: string }) => {
   }
   if (language === "c" && !text.trimEnd().includes("\n")) {
     return `<p class="c-code-line"><code class="language-c">${highlighted}</code></p>`;
+  }
+  if (additions) {
+    const added = new Set(additions[1].split(",").map(Number));
+    highlighted = highlighted.split("\n").map((line, index) =>
+      added.has(index + 1) ? `<span class="code-added">${line}</span>` : line
+    ).join("\n");
   }
   const dots = `
     <div class="mac-dots">

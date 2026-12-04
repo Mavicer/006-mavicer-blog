@@ -75,7 +75,10 @@ export default function PostDetail() {
     };
   }, [slug]);
 
-  const activeBody = lang === "zh" && zhBody ? zhBody : post?.body || "";
+  const [version, setVersion] = useState(0);
+  const versions = useMemo(() => slug === "rm-serial-assessment"
+    ? post?.body.split("<!-- next-version -->") : undefined, [post, slug]);
+  const activeBody = versions?.[version] ?? (lang === "zh" && zhBody ? zhBody : post?.body || "");
   const html = useMemo(
     () => renderMarkdown(activeBody),
     [activeBody]
@@ -212,6 +215,19 @@ export default function PostDetail() {
                   </Link>
                 ))}
               </div>
+
+              {versions && (
+                <div role="group" aria-label="代码版本" className="flex flex-wrap gap-1 mb-6 pb-4 border-b border-border">
+                  {versions.map((_, index) => (
+                    <button key={index} type="button" aria-pressed={version === index}
+                      onClick={() => setVersion(index)}
+                      className={`px-3 py-1 rounded-md text-xs font-medium border transition-colors ${version === index
+                        ? "text-primary border-primary" : "text-third-text border-transparent hover:text-second-text"}`}>
+                      {index < 21 ? `步骤 ${index + 1}` : index === 21 ? "最终版" : "精简版"}
+                    </button>
+                  ))}
+                </div>
+              )}
 
               {/* Language switcher — only for bilingual posts */}
               {isBilingual && (
