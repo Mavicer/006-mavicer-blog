@@ -103,3 +103,6 @@
 [data-post="ubuntu-brightness"] .git-inline { overflow-wrap: anywhere; }
 
 .code-added { display: inline-block; min-width: 100%; background-color: rgba(57, 170, 85, 0.23); }
+
+/* Keep a highlighted blank line as tall as the surrounding C code. */
+.code-added:empty::before { content: "\200b"; }
