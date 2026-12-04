@@ -3,8 +3,7 @@ title: "RM串口考核学习记录"
 date: "2026-12-04"
 category: "学习总结"
 tags: ["Linux", "串口", "C语言", "GitHub"]
-excerpt: ""
-show_home_excerpt: false
+excerpt: "该文章记录串口考核的git与学习过程，桌面端显示效果更好，不建议移动端查看"
 published: true
 sort_order: 92
 ---
