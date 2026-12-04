@@ -37,7 +37,9 @@ int main(void)
 }
 ```
 
-阶段一引入了两个比较陌生的新库，第一个 `{c} <fcntl.h>` ，全称 File Control（文件控制），这个头文件主要提供文件的打开、访问方式设置、文件描述符控制等功能。本阶段中只需要使用文件打开 `{c} open()` ：`{c} serialnum = open("/dev/pts/1", O_RDWR | O_NOCTTY);` ——打开文件 `{c} /dev/pts/1` ，设置为可读可写，且不将其设为控制终端，将返回值储存到`{c} serialnum`里备用。第二个 `{c} <unistd.h>` 全称 UNIX Standard（UNIX 标准接口），这个头文件提供了许多与操作系统交互的基础函数，例如文件读写、进程管理、程序休眠等。本阶段也只用到一个新功能：`{c} close()`：`{c} close(serialnum);` ——通过之前 `{c} open()` 获得的返回值 `{c} serialnum`  关闭对应的串口。
+阶段一引入了两个比较陌生的新库，第一个 `{c} <fcntl.h>` ，全称 File Control（文件控制），这个头文件主要提供文件的打开、访问方式设置、文件描述符控制等功能。本阶段中只需要使用文件打开 `{c} open()` ：`{c} serialnum = open("/dev/pts/1", O_RDWR | O_NOCTTY);` ——打开文件 `{c} /dev/pts/1` ，设置为可读可写，且不将其设为控制终端，将返回值储存到`{c} serialnum`里备用。
+
+第二个 `{c} <unistd.h>` 全称 UNIX Standard（UNIX 标准接口），这个头文件提供了许多与操作系统交互的基础函数，例如文件读写、进程管理、程序休眠等。本阶段也只用到一个新功能：`{c} close()`：`{c} close(serialnum);` ——通过之前 `{c} open()` 获得的返回值 `{c} serialnum`  关闭对应的串口。
 
 阶段一实现了最基础的串口打开与关闭功能，并 `{c} printf` 串口的打开状态方便调试。
 
