@@ -7,56 +7,6 @@ const unpublished = new Set<string>(drafts);
 const privatePage = /^\/(login|register|account|feedback|gallery)(\/|$)|^\/admin(?:\/|$)/;
 type Bindings = { DB: D1Database; ASSETS: Fetcher };
 
-// Keep this independent of the main site's routes and session cookies.
-const experienceAssets = new Set([
-  "/style.css", "/app.js", "/gestures.js", "/heart-scene.js", "/heart-shape.js",
-  "/vendor/three.module.js", "/vendor/vision_bundle.mjs", "/vendor/hand_landmarker.task",
-  "/vendor/THREE-LICENSE.txt", "/vendor/MEDIAPIPE-LICENSE.txt", "/vendor/MEDIAPIPE-README.md",
-  "/vendor/wasm/vision_wasm_internal.js", "/vendor/wasm/vision_wasm_internal.wasm",
-  "/vendor/wasm/vision_wasm_nosimd_internal.js", "/vendor/wasm/vision_wasm_nosimd_internal.wasm",
-]);
-async function experience(request: Request, url: URL): Promise<Response> {
-  const headers = new Headers({ "X-Robots-Tag": "noindex, nofollow", "X-Content-Type-Options": "nosniff" });
-  if (request.method !== "GET" && request.method !== "HEAD") {
-    headers.set("Allow", "GET, HEAD");
-    return new Response("Method not allowed", { status: 405, headers });
-  }
-  const path = url.pathname.slice("/Christmas".length) || "/";
-  const document = path === "/" || path === "/index.html";
-  if (!document && !experienceAssets.has(path)) {
-    return new Response("Not found", { status: 404, headers });
-  }
-  const target = new URL(document ? "/" : path, "https://christmas.mavicer.chatgpt.site");
-  let upstream: Response;
-  try {
-    upstream = await fetch(target.href, { method: request.method, redirect: "manual" });
-  } catch {
-    return new Response("Service temporarily unavailable", { status: 502, headers });
-  }
-  if (!upstream.ok) {
-    return new Response("Service temporarily unavailable", { status: 502, headers });
-  }
-  for (const key of ["Content-Type", "Cache-Control", "ETag", "Last-Modified"]) {
-    const value = upstream.headers.get(key);
-    if (value) headers.set(key, value);
-  }
-  if (document) {
-    headers.set("Content-Type", "text/html; charset=utf-8");
-    headers.set("Cache-Control", "no-store");
-    headers.set("Permissions-Policy", "camera=(self), microphone=()");
-    headers.set("X-Frame-Options", "DENY");
-    headers.delete("ETag");
-    headers.delete("Last-Modified");
-  }
-  const response = new Response(request.method === "HEAD" ? null : upstream.body, { status: upstream.status, headers });
-  if (!document || request.method === "HEAD") return response;
-  return new HTMLRewriter().on("head", {
-    element(element) {
-      element.prepend('<base href="/Christmas/"><meta name="robots" content="noindex, nofollow">', { html: true });
-    }
-  }).transform(response);
-}
-
 export const onRequest: PagesFunction<Bindings> = async ctx => {
   const url = new URL(ctx.request.url);
   // Preserve API routing, sessions and origin validation exactly as before.
@@ -65,7 +15,6 @@ export const onRequest: PagesFunction<Bindings> = async ctx => {
     url.hostname = "mavicer.cc";
     return Response.redirect(url.href, 308);
   }
-  if (url.pathname === "/Christmas" || url.pathname.startsWith("/Christmas/")) return experience(ctx.request, url);
   if (url.pathname === "/robots.txt" && url.hostname !== "mavicer.cc")
     return new Response("User-agent: *\nDisallow: /\n", { headers: { "Content-Type": "text/plain; charset=utf-8", "X-Robots-Tag": "noindex" } });
 
